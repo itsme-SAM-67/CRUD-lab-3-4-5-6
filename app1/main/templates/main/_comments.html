@@ -1,0 +1,15 @@
+{% load humanize %}
+{% for comment in comments %}
+<div class="card mb-2" id="comment-{{ comment.id }}">
+    <div class="card-body">
+        <p>{{ comment.content }}</p>
+        <small class="text-muted">by {{ comment.author.username }} | {{ comment.created_at|naturaltime }}</small>
+        {% if comment.author == user %}
+        <a href="{% url 'comment_edit' comment.id %}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{% url 'comment_delete' comment.id %}" class="btn btn-sm btn-danger">Delete</a>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<p>No comments yet. Be the first!</p>
+{% endfor %}

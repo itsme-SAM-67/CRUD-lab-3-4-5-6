@@ -1,0 +1,7 @@
+<h3>Edit Comment</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit" class="btn btn-success">Update</button>
+    <a href="{% url 'post_detail' form.instance.post.id %}" class="btn btn-secondary">Cancel</a>
+</form>

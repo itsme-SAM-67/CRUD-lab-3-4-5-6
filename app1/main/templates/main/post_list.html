@@ -1,0 +1,15 @@
+{% extends 'main/base.html' %}
+
+{% block title %}All Posts - My Blog{% endblock %}
+
+{% block content %}
+<h1>All Blog Posts</h1>
+
+{% for post in posts %}
+    <h2>
+        <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a>
+    </h2>
+    <p>{{ post.content|truncatewords:25 }}</p>
+    <hr>
+{% endfor %}
+{% endblock %}

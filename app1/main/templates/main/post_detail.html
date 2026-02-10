@@ -1,0 +1,57 @@
+{% load humanize %}
+
+<h2>{{ post.title }}</h2>
+<p>By {{ post.author.username }} | {{ post.created_at|date:"M d, Y H:i" }}</p>
+{% if post.image %}
+    <img src="{{ post.image.url }}" class="img-fluid" alt="Post image">
+{% endif %}
+
+<hr>
+<p>{{ post.content }}</p>
+<hr>
+
+<h4>Comments ({{ comments.count }})</h4>
+
+<div id="comments-container">
+    {% for comment in comments %}
+    <div class="card mb-2" id="comment-{{ comment.id }}">
+        <div class="card-body">
+            <p>{{ comment.content }}</p>
+            <small class="text-muted">by {{ comment.author.username }} | {{ comment.created_at|naturaltime }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <p>No comments yet. Be the first!</p>
+    {% endfor %}
+</div>
+
+{% if user.is_authenticated %}
+<form id="comment-form" method="post" class="mb-4">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit" class="btn btn-primary btn-sm mt-1">Add Comment</button>
+</form>
+{% else %}
+<p><a href="{% url 'login' %}">Login</a> to add a comment.</p>
+{% endif %}
+
+<script>
+document.getElementById('comment-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = this;
+    const data = new FormData(form);
+
+    fetch("", {  // current URL
+        method: "POST",
+        body: data,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.text())
+    .then(html => {
+        document.getElementById('comments-container').innerHTML = html;
+        form.reset();
+    });
+});
+</script>
